@@ -1,0 +1,60 @@
+======================================================================
+[A] Border-term validation on radiologist boxes (N=335)
+======================================================================
+boxes touching outer-15% border: 299/335
+NOTE: for boxes fully inside the inner region, in-box saliency mass <= 1-B by construction; only the attribution-free box-occlusion endpoints validate B non-circularly.
+y ~ zB + zF + conf + log(box area) + AP  (patient-clustered SE; coef per 1 SD)
+subset     endpoint   n term    coef      lo      hi      p
+   all box_drop_rel 335   zB -0.0529 -0.0870 -0.0187 0.0024
+   all box_drop_rel 335   zF  0.0699  0.0383  0.1014 0.0000
+   all     box_sens 316   zB  0.0077 -0.0090  0.0244 0.3648
+   all     box_sens 316   zF  0.0420  0.0158  0.0682 0.0017
+   all   box_pctile 316   zB -0.0292 -0.0571 -0.0013 0.0406
+   all   box_pctile 316   zF  0.0249 -0.0006  0.0503 0.0558
+   all  mass_in_box 335   zB -0.0309 -0.0440 -0.0179 0.0000
+   all  mass_in_box 335   zF  0.0107 -0.0021  0.0236 0.1012
+   all   hires_mass 335   zB -0.0430 -0.0587 -0.0273 0.0000
+   all   hires_mass 335   zF  0.0122 -0.0026  0.0270 0.1056
+box_drop_rel: B>=cal q80 (n=0) mean=nan vs rest mean=0.497
+box_pctile: B>=cal q80 (n=0) mean=nan vs rest mean=0.854
+
+======================================================================
+[B] Error-budget (alpha,beta) selection on calibration -> test
+======================================================================
+dErr = Err(Conf) - Err(TAESAN) [negative = cost]; A = Protocol A (test-ref SEME thr); B = Protocol B matched (cal SEME thr)
+ cov  budget_pp  alpha  beta  A_dErr_pp  A_dErr_lo  A_dErr_hi  A_dSEME_pp  A_dSEME_lo  A_dSEME_hi  B_cov  B_dErr_matched_pp  B_dSEME_matched_pp
+ 0.8        0.0    0.0  0.00      0.000      0.000      0.000       0.000       0.000       0.000  0.944              0.000               0.000
+ 0.8        0.5    0.3  0.05      0.103     -0.014      0.229       0.996       0.835       1.173  0.935             -0.013               0.848
+ 0.8        1.0    0.3  0.10      0.063     -0.067      0.210       1.714       1.496       1.932  0.935             -0.071               1.992
+ 0.8        2.0    0.3  0.50     -0.322     -0.584     -0.059       4.991       4.579       5.439  0.935             -0.192               3.340
+ 0.7        0.0    0.0  0.05     -0.017     -0.091      0.055       0.424       0.343       0.515  0.911              0.013               0.854
+ 0.7        0.5    0.1  0.10      0.045     -0.072      0.162       0.971       0.843       1.109  0.907             -0.065               1.603
+ 0.7        1.0    0.3  0.10      0.078     -0.067      0.233       1.295       1.119       1.473  0.896             -0.096               1.878
+ 0.7        2.0    1.0  0.50     -1.490     -1.900     -1.114       6.748       6.236       7.302  0.880             -0.338               3.757
+budget 0.0pp @80 bootstrap picks: (0.0, 0.0) 0.97, (0.1, 0.05) 0.01, (0.1, 0) 0.01, (0, 0.05) 0.01
+budget 0.5pp @80 bootstrap picks: (0.3, 0.05) 0.62, (0, 0.1) 0.16, (0.5, 0.05) 0.13, (0.1, 0.1) 0.06
+budget 1.0pp @80 bootstrap picks: (0.3, 0.1) 0.57, (0.1, 0.1) 0.18, (0.5, 0.3) 0.08, (0.3, 0.5) 0.04
+budget 2.0pp @80 bootstrap picks: (0.3, 0.5) 0.86, (0.1, 0.5) 0.09, (0.5, 0.5) 0.05
+
+======================================================================
+[C] 3-run DenseNet121 ensemble uncertainty baseline (deployed classifier = FINAL)
+======================================================================
+FINAL mean AUROC = 0.8063
+seed123 mean AUROC = 0.8136
+seed777 mean AUROC = 0.8067
+Ensemble mean AUROC = 0.8201
+Protocol A, test-ref SEME thr; dErr = Err(Conf) - Err(selector)
+ cov                selector    err   seme  dErr_pp         dErr_ci  dSEME_pp      dSEME_ci  AURC_err  AURC_SEME
+ 0.8              Confidence 0.5994 0.3300   0.0000     [0.00,0.00]    0.0000   [0.00,0.00]    0.5341     0.4110
+ 0.8                Ens-Conf 0.5972 0.3336   0.2149     [0.04,0.39]   -0.3614 [-0.56,-0.17]    0.5259     0.4021
+ 0.8    Ens-Agreement (-std) 0.6752 0.3902  -7.5890   [-8.33,-6.87]   -6.0214 [-6.95,-5.09]    0.7148     0.4386
+ 0.8          Ens-Conf - std 0.5994 0.3442  -0.0049    [-0.22,0.21]   -1.4211 [-1.68,-1.18]    0.5302     0.3987
+ 0.8         TAESAN-Balanced 0.6029 0.2770  -0.3565   [-0.63,-0.08]    5.2986   [4.85,5.77]    0.5468     0.2873
+ 0.8 Ens-Conf + TAESAN terms 0.6013 0.2769  -0.1905    [-0.48,0.09]    5.3035   [4.86,5.78]    0.5426     0.2658
+ 0.7              Confidence 0.5704 0.3294   0.0000     [0.00,0.00]    0.0000   [0.00,0.00]    0.5341     0.4110
+ 0.7                Ens-Conf 0.5637 0.3327   0.6753     [0.47,0.90]   -0.3293 [-0.54,-0.11]    0.5259     0.4021
+ 0.7    Ens-Agreement (-std) 0.6881 0.3988 -11.7709 [-12.85,-10.75]   -6.9375 [-8.20,-5.69]    0.7148     0.4386
+ 0.7          Ens-Conf - std 0.5699 0.3363   0.0502    [-0.23,0.32]   -0.6921 [-0.95,-0.43]    0.5302     0.3987
+ 0.7         TAESAN-Balanced 0.5802 0.2789  -0.9823   [-1.32,-0.66]    5.0511   [4.63,5.51]    0.5468     0.2873
+ 0.7 Ens-Conf + TAESAN terms 0.5787 0.2733  -0.8260   [-1.24,-0.43]    5.6092   [5.15,6.11]    0.5426     0.2658
+DONE

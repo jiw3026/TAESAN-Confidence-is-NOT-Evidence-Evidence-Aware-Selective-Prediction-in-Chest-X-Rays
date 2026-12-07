@@ -1,0 +1,3 @@
+Classifier-only: 6.80 ms/image
++ Grad-CAM: 32.03 ms/image
+Full TAESAN: 46.64 ms/image

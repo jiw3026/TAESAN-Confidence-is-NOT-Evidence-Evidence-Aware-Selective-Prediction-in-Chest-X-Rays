@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Confidence Is Not Evidence: TAESAN for Evidence-Aware Selective Prediction in Chest X-Rays"
+authors:
+  - family-names: Park
+    given-names: Jiwon
+    affiliation: Sungkyunkwan University
+  - family-names: Oh
+    given-names: Hayoung
+    affiliation: Sungkyunkwan University
+preferred-citation:
+  type: conference-paper
+  title: "Confidence Is Not Evidence: TAESAN for Evidence-Aware Selective Prediction in Chest X-Rays"
+  authors:
+    - family-names: Park
+      given-names: Jiwon
+    - family-names: Oh
+      given-names: Hayoung
+  conference:
+    name: "Asian Conference on Computer Vision (ACCV)"
+  year: 2026

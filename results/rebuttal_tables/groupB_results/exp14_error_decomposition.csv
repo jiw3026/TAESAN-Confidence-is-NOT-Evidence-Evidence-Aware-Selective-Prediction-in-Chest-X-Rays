@@ -1,0 +1,13 @@
+selector,group,n,error
+Confidence,No Finding,8756,1.0
+Confidence,Pathology-positive,15407,0.4300642565067826
+Confidence,view_PA,10505,0.6709186101856259
+Confidence,view_AP,13658,0.6101918289647092
+TAESAN-Balanced,No Finding,8644,1.0
+TAESAN-Balanced,Pathology-positive,15239,0.42844018636393466
+TAESAN-Balanced,view_PA,10122,0.6637028255285516
+TAESAN-Balanced,view_AP,13761,0.6144175568636001
+TAESAN-Evidence,No Finding,8565,1.0
+TAESAN-Evidence,Pathology-positive,15192,0.42825171142706686
+TAESAN-Evidence,view_PA,10051,0.6624216495871058
+TAESAN-Evidence,view_AP,13706,0.6138187655041587

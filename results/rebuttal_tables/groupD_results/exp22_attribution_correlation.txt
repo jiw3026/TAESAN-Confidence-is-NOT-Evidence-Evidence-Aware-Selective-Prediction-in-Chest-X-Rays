@@ -1,0 +1,3 @@
+Spearman F: 0.9181
+Spearman B: 0.3914
+N=5000

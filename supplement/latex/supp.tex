@@ -1,0 +1,277 @@
+\documentclass[runningheads]{llncs}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\title{Supplementary Material for\\Confidence Is Not Evidence: TAESAN for Evidence-Aware Selective Prediction in Chest X-Rays}
+\titlerunning{Supplementary: Confidence Is Not Evidence}
+\author{Jiwon Park \and Hayoung Oh}
+\authorrunning{J. Park and H. Oh}
+\institute{Department of Applied Artificial Intelligence, Sungkyunkwan University, Seoul, Republic of Korea}
+\maketitle
+\section*{Conventions}
+Unless noted, TAESAN-Balanced uses the pre-specified weights $(\alpha,\beta)=(0.7,0.5)$ and TAESAN-Evidence $(1.0,0.5)$. $\Delta$Err $=$ Err(Confidence) $-$ Err(selector) and $\Delta$SEME $=$ SEME(Confidence) $-$ SEME(selector), in percentage points (pp); negative $\Delta$Err denotes an error cost and positive $\Delta$SEME a reduction. Protocol~A accepts the top-$c$ fraction of the test set for every selector; Protocol~B fixes all thresholds on the calibration split. ``Matched'' comparisons evaluate Confidence at the same realized coverage as the selector. Confidence intervals are patient-cluster bootstrap 95\% intervals.
+
+\begin{table}[!htbp]
+\centering
+\caption{Class-conditioned acceptance at 80\% coverage (Protocol~A; TAESAN-Balanced). $\Delta$Acc $=$ acceptance(TAESAN) $-$ acceptance(Confidence) in pp with patient-cluster bootstrap 95\% CI (1,000 resamples). Error is top-label error among accepted images of the group; SEME uses calibration-derived thresholds.}
+\label{tab:s1}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrlrrrr}
+\toprule
+Class & $n$ & Acc.\ Conf & Acc.\ TAESAN & $\Delta$Acc (pp) [95\% CI] & Err Conf & Err TAESAN & SEME Conf & SEME TAESAN \\
+\midrule
+\multicolumn{9}{l}{\textit{Conditioned on ground-truth label}} \\
+Atelectasis & 3,279 & 0.908 & 0.889 & $-1.9$ $[-2.7,-1.0]$ & 0.282 & 0.285 & 0.517 & 0.501 \\
+Cardiomegaly & 1,069 & 0.820 & 0.838 & $+1.8$ $[-0.3,+3.7]$ & 0.439 & 0.427 & 0.331 & 0.302 \\
+Consolidation & 1,815 & 0.960 & 0.942 & $-1.8$ $[-2.9,-0.9]$ & 0.578 & 0.576 & 0.546 & 0.539 \\
+Edema & 925 & 0.962 & 0.944 & $-1.8$ $[-3.4,-0.4]$ & 0.519 & 0.514 & 0.590 & 0.578 \\
+Effusion & 4,658 & 0.959 & 0.949 & $-1.0$ $[-1.6,-0.4]$ & 0.277 & 0.276 & 0.530 & 0.523 \\
+Emphysema & 1,093 & 0.930 & 0.910 & $-2.0$ $[-3.4,-0.6]$ & 0.347 & 0.342 & 0.545 & 0.538 \\
+Fibrosis & 435 & 0.724 & 0.740 & $+1.6$ $[-1.9,+5.3]$ & 0.635 & 0.640 & 0.432 & 0.379 \\
+Hernia & 86 & 0.535 & 0.500 & $-3.5$ $[-14.6,+6.9]$ & 0.848 & 0.837 & 0.304 & 0.233 \\
+Infiltration & 6,112 & 0.903 & 0.893 & $-0.9$ $[-1.6,-0.3]$ & 0.200 & 0.201 & 0.523 & 0.508 \\
+Mass & 1,748 & 0.913 & 0.906 & $-0.7$ $[-2.2,+0.6]$ & 0.361 & 0.359 & 0.475 & 0.460 \\
+Nodule & 1,623 & 0.850 & 0.858 & $+0.8$ $[-0.7,+2.3]$ & 0.438 & 0.442 & 0.512 & 0.482 \\
+Pleural Thickening & 1,143 & 0.884 & 0.874 & $-1.0$ $[-2.9,+0.7]$ & 0.567 & 0.564 & 0.451 & 0.427 \\
+Pneumonia & 555 & 0.924 & 0.901 & $-2.3$ $[-4.2,-0.5]$ & 0.487 & 0.486 & 0.505 & 0.494 \\
+Pneumothorax & 2,665 & 0.946 & 0.932 & $-1.3$ $[-2.4,-0.3]$ & 0.408 & 0.407 & 0.488 & 0.474 \\
+No Finding & 9,861 & 0.657 & 0.670 & $+1.3$ $[+0.2,+2.3]$ & 1.000 & 1.000 & 0.476 & 0.396 \\
+\midrule
+\multicolumn{9}{l}{\textit{Conditioned on predicted top label}} \\
+Atelectasis & 3,114 & 0.852 & 0.813 & $-3.9$ $[-5.3,-2.4]$ & 0.624 & 0.618 & 0.671 & 0.639 \\
+Cardiomegaly & 367 & 0.796 & 0.937 & $+14.2$ $[+9.6,+19.3]$ & 0.493 & 0.515 & 0.068 & 0.058 \\
+Consolidation & 45 & 0.978 & 0.933 & $-4.4$ $[-12.1,+0.0]$ & 0.773 & 0.762 & 0.159 & 0.119 \\
+Edema & 115 & 1.000 & 1.000 & $+0.0$ $[+0.0,+0.0]$ & 0.800 & 0.800 & 0.104 & 0.104 \\
+Effusion & 4,196 & 0.985 & 0.967 & $-1.8$ $[-2.3,-1.3]$ & 0.494 & 0.490 & 0.448 & 0.449 \\
+Emphysema & 855 & 0.946 & 0.923 & $-2.3$ $[-3.9,-1.2]$ & 0.509 & 0.503 & 0.648 & 0.646 \\
+Fibrosis & 93 & 0.538 & 0.699 & $+16.1$ $[+7.9,+25.5]$ & 0.780 & 0.815 & 0.540 & 0.462 \\
+Infiltration & 12,900 & 0.692 & 0.697 & $+0.6$ $[-0.5,+1.5]$ & 0.654 & 0.662 & 0.500 & 0.437 \\
+Mass & 1,315 & 0.944 & 0.941 & $-0.2$ $[-1.5,+1.0]$ & 0.585 & 0.587 & 0.517 & 0.507 \\
+Nodule & 672 & 0.693 & 0.780 & $+8.6$ $[+3.7,+13.4]$ & 0.633 & 0.660 & 0.361 & 0.303 \\
+Pleural Thickening & 271 & 0.760 & 0.882 & $+12.2$ $[+6.5,+18.2]$ & 0.820 & 0.828 & 0.180 & 0.142 \\
+Pneumothorax & 1,653 & 0.935 & 0.929 & $-0.6$ $[-1.7,+0.6]$ & 0.534 & 0.534 & 0.377 & 0.364 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Protocol~B (calibration-fixed thresholds). Columns 3--5 are the raw deployment-style result: realized test coverage, accepted error, and SEME (calibration-derived thresholds) of each selector. Columns 6--7 compare each selector with Confidence evaluated at the \emph{same realized coverage}: $\Delta$Err $=$ Err(Confidence) $-$ Err(selector) (negative $=$ error cost) and $\Delta$SEME $=$ SEME(Confidence) $-$ SEME(selector) (positive $=$ reduction), in pp.}
+\label{tab:s2}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Target & Selector & Realized cov. & Error & SEME & $\Delta$Err (pp) & $\Delta$SEME (pp) \\
+\midrule
+50\% & Confidence & 0.814 & 0.603 & 0.489 & -- & -- \\
+50\% & TAESAN-Balanced & 0.735 & 0.588 & 0.464 & $-0.74$ & $+5.07$ \\
+50\% & TAESAN-Evidence & 0.722 & 0.590 & 0.445 & $-1.35$ & $+7.41$ \\
+\midrule
+60\% & Confidence & 0.867 & 0.617 & 0.475 & -- & -- \\
+60\% & TAESAN-Balanced & 0.823 & 0.609 & 0.452 & $-0.29$ & $+3.34$ \\
+60\% & TAESAN-Evidence & 0.811 & 0.608 & 0.443 & $-0.57$ & $+4.73$ \\
+\midrule
+70\% & Confidence & 0.907 & 0.627 & 0.469 & -- & -- \\
+70\% & TAESAN-Balanced & 0.885 & 0.625 & 0.439 & $-0.25$ & $+3.21$ \\
+70\% & TAESAN-Evidence & 0.880 & 0.624 & 0.435 & $-0.34$ & $+3.76$ \\
+\midrule
+80\% & Confidence & 0.944 & 0.637 & 0.468 & -- & -- \\
+80\% & TAESAN-Balanced & 0.933 & 0.635 & 0.435 & $-0.15$ & $+3.30$ \\
+80\% & TAESAN-Evidence & 0.928 & 0.634 & 0.435 & $-0.19$ & $+3.31$ \\
+\midrule
+90\% & Confidence & 0.980 & 0.647 & 0.468 & -- & -- \\
+90\% & TAESAN-Balanced & 0.968 & 0.644 & 0.449 & $-0.06$ & $+1.89$ \\
+90\% & TAESAN-Evidence & 0.964 & 0.644 & 0.448 & $-0.13$ & $+1.94$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{The eight classifier--attribution settings at 80\% coverage. Runs 2--3 are independently trained DenseNet121 models; all settings except the first row use a fixed random 5k-image test subset and a 3k-image calibration subset. SEME thresholds are estimated on each setting's calibration split. \emph{Fixed}: pre-specified $(\alpha,\beta)=(0.7,0.5)$. \emph{Re-selected}: strict zero-error-cost selection on that setting's calibration split. $\Delta$ values are vs.\ Confidence at matched coverage, in pp (negative $\Delta$Err $=$ error cost).}
+\label{tab:s3}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrcrr}
+\toprule
+Setting & $n_{\mathrm{test}}$ & Conf Err & Conf SEME & Fixed $\Delta$Err & Fixed $\Delta$SEME & Re-sel.\ $(\alpha,\beta)$ & Re-sel.\ $\Delta$Err & Re-sel.\ $\Delta$SEME \\
+\midrule
+\multicolumn{9}{l}{\textit{Protocol A (equal coverage)}} \\
+DenseNet121 run 1 + Grad-CAM & 25,596 & 0.599 & 0.494 & $-0.36$ & $+3.84$ & (0.1, 0) & $+0.03$ & $+0.27$ \\
+DenseNet121 run 1 + Grad-CAM & 5,000 & 0.597 & 0.495 & $-0.10$ & $+4.12$ & (0, 0) & $+0.00$ & $+0.00$ \\
+DenseNet121 run 1 + HiResCAM & 5,000 & 0.597 & 0.615 & $-2.32$ & $+13.78$ & (0, 0) & $+0.00$ & $+0.00$ \\
+DenseNet121 run 1 + Grad-CAM++ & 5,000 & 0.597 & 0.610 & $-0.30$ & $+5.53$ & (0, 0.05) & $+0.03$ & $+0.12$ \\
+ResNet50 + Grad-CAM & 5,000 & 0.600 & 0.512 & $-4.83$ & $+16.20$ & (0.1, 0) & $-0.33$ & $+0.92$ \\
+EfficientNet-B0 + Grad-CAM & 5,000 & 0.606 & 0.559 & $-0.30$ & $+4.83$ & (0.1, 0.1) & $+0.05$ & $+0.50$ \\
+DenseNet121 run 2 + Grad-CAM & 5,000 & 0.594 & 0.406 & $-1.10$ & $+5.33$ & (0.1, 0) & $+0.02$ & $+0.30$ \\
+DenseNet121 run 3 + Grad-CAM & 5,000 & 0.592 & 0.406 & $-1.32$ & $+4.95$ & (0.1, 0) & $-0.07$ & $+0.27$ \\
+\midrule
+\multicolumn{9}{l}{\textit{Protocol B (calibration-fixed; matched realized coverage)}} \\
+DenseNet121 run 1 + Grad-CAM & 25,596 & 0.637 & 0.468 & $-0.15$ & $+3.30$ & (0.1, 0) & $+0.01$ & $-0.05$ \\
+DenseNet121 run 1 + Grad-CAM & 5,000 & 0.632 & 0.469 & $-0.09$ & $+3.15$ & (0, 0) & $+0.00$ & $+0.00$ \\
+DenseNet121 run 1 + HiResCAM & 5,000 & 0.632 & 0.570 & $-1.49$ & $+11.62$ & (0, 0) & $+0.00$ & $+0.00$ \\
+DenseNet121 run 1 + Grad-CAM++ & 5,000 & 0.632 & 0.554 & $-0.40$ & $+3.49$ & (0, 0.05) & $+0.04$ & $+0.06$ \\
+ResNet50 + Grad-CAM & 5,000 & 0.634 & 0.470 & $-3.27$ & $+11.81$ & (0.1, 0) & $+0.00$ & $+0.60$ \\
+EfficientNet-B0 + Grad-CAM & 5,000 & 0.638 & 0.511 & $-0.24$ & $+2.50$ & (0.1, 0.1) & $-0.02$ & $+0.23$ \\
+DenseNet121 run 2 + Grad-CAM & 5,000 & 0.633 & 0.392 & $-0.43$ & $+2.38$ & (0.1, 0) & $+0.06$ & $-0.45$ \\
+DenseNet121 run 3 + Grad-CAM & 5,000 & 0.630 & 0.397 & $-0.22$ & $+2.78$ & (0.1, 0) & $-0.06$ & $-0.32$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{MIMIC-CXR external evaluation: mean $\pm$ SD over five patient-disjoint calibration/test splits (606/910 patients). Weights are the NIH pre-specified $(0.7,0.5)$ except under full re-selection. SEME thresholds are estimated on MIMIC calibration patients. $\Delta$ values are vs.\ Confidence at matched realized coverage, in pp (negative $\Delta$Err $=$ error cost).}
+\label{tab:s4}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Target & Condition & Conf cov. & TAESAN cov. & $\Delta$Err (pp) & $\Delta$SEME (pp) \\
+\midrule
+\multicolumn{6}{l}{\textit{Grad-CAM}} \\
+70\% & No recalibration (NIH thresholds) & 0.662 & 0.678 & $-0.44\pm0.18$ & $+4.75\pm0.25$ \\
+70\% & Thresholds re-estimated on MIMIC & 0.715 & 0.706 & $-0.48\pm0.11$ & $+5.09\pm0.44$ \\
+70\% & Full $(\alpha,\beta)$ re-selection & 0.715 & 0.711 & $-0.21\pm0.14$ & $+3.31\pm1.85$ \\
+80\% & No recalibration (NIH thresholds) & 0.723 & 0.773 & $-0.28\pm0.06$ & $+6.22\pm0.49$ \\
+80\% & Thresholds re-estimated on MIMIC & 0.816 & 0.811 & $-0.32\pm0.10$ & $+6.01\pm0.35$ \\
+80\% & Full $(\alpha,\beta)$ re-selection & 0.816 & 0.813 & $-0.08\pm0.16$ & $+4.53\pm2.54$ \\
+\midrule
+\multicolumn{6}{l}{\textit{HiResCAM}} \\
+70\% & No recalibration (NIH thresholds) & 0.661 & 0.402 & $-2.82\pm0.46$ & $+15.57\pm0.83$ \\
+70\% & Thresholds re-estimated on MIMIC & 0.715 & 0.703 & $-5.62\pm0.30$ & $+20.28\pm0.96$ \\
+70\% & Full $(\alpha,\beta)$ re-selection & 0.715 & 0.716 & $+0.00\pm0.00$ & $+0.45\pm1.01$ \\
+80\% & No recalibration (NIH thresholds) & 0.722 & 0.606 & $-5.55\pm0.35$ & $+18.91\pm1.04$ \\
+80\% & Thresholds re-estimated on MIMIC & 0.816 & 0.799 & $-4.39\pm0.33$ & $+17.36\pm1.42$ \\
+80\% & Full $(\alpha,\beta)$ re-selection & 0.816 & 0.817 & $-0.02\pm0.05$ & $+0.49\pm1.08$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Border width $\times$ deletion ratio (3,000-image test subsample, Protocol~A, 80\% coverage, pre-specified weights). Each cell: $\Delta$SEME (pp, positive $=$ reduction) / $\Delta$Err (pp, negative $=$ error cost); SEME thresholds re-estimated on the calibration subsample for each setting. Ranking stability vs.\ the default (15\%, 10\%): Spearman 0.92--1.00, top-80\% Jaccard 0.91--1.00. Strict zero-cost re-selection per setting gives $\Delta$SEME 0.0--1.5\,pp.}
+\label{tab:s5}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Border $\backslash$ Deletion & 5\% & 10\% & 15\% & 20\% & 30\% \\
+\midrule
+5\% & 2.8 / $-0.17$ & 4.0 / $-0.29$ & 4.4 / $-0.33$ & 4.6 / $-0.25$ & 4.1 / $-0.25$ \\
+10\% & 2.8 / $-0.25$ & 4.2 / $-0.33$ & 4.4 / $-0.42$ & 4.2 / $-0.33$ & 3.4 / $-0.33$ \\
+15\% & 2.6 / $-0.21$ & 4.2 / $-0.33$ & 4.0 / $-0.33$ & 4.0 / $-0.21$ & 2.8 / $-0.33$ \\
+20\% & 2.5 / $-0.21$ & 4.1 / $-0.33$ & 4.0 / $-0.38$ & 3.9 / $-0.21$ & 2.5 / $-0.25$ \\
+25\% & 2.4 / $-0.17$ & 3.8 / $-0.29$ & 3.8 / $-0.38$ & 3.9 / $-0.21$ & 2.4 / $-0.17$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Validation against radiologist lesion boxes (335 cases, 317 patients; patient-clustered inference). In (a), all SEME-positive cases are flagged by the faithfulness criterion. In (b), in-box saliency mass is omitted for the border term because it shares the saliency map with $B$; 299 of 335 boxes overlap the outer 15\% margin, so a border-free subset was too small to analyze.}
+\label{tab:s6}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrl}
+\toprule
+ &  &  &  &  \\
+\midrule
+\multicolumn{5}{l}{\textit{(a) SEME-positive vs.\ SEME-negative predictions (calibration-derived thresholds)}} \\
+\textit{Endpoint} & $n$ & \textit{SEME+} & \textit{SEME$-$} & $\Delta$ [95\% CI] \\
+Grad-CAM in-box mass & 335 & 0.180 & 0.275 & $-0.095$ $[-0.142,-0.049]$ \\
+Grad-CAM pointing hit & 335 & 0.370 & 0.466 & $-0.096$ $[-0.202,+0.005]$ \\
+HiResCAM in-box mass & 335 & 0.211 & 0.318 & $-0.107$ $[-0.161,-0.054]$ \\
+HiResCAM pointing hit & 335 & 0.336 & 0.450 & $-0.114$ $[-0.220,-0.015]$ \\
+Grad-CAM in-box enrichment & 335 & 2.286 & 2.881 & $-0.595$ $[-0.854,-0.341]$ \\
+Box occlusion: absolute drop $-$ random & 316 & 0.150 & 0.186 & $-0.036$ $[-0.075,+0.006]$ \\
+Box occlusion: relative drop & 335 & 0.359 & 0.604 & $-0.246$ $[-0.313,-0.182]$ \\
+Box occlusion: percentile vs.\ random boxes & 316 & 0.811 & 0.887 & $-0.076$ $[-0.135,-0.018]$ \\
+\midrule
+\multicolumn{5}{l}{\textit{(b) Continuous evidence terms (per 1 SD), adjusted for confidence, log box area, and view}} \\
+\textit{Endpoint} & $n$ & \textit{Term} & \textit{Coef.\ [95\% CI]} & $p$ \\
+Box occlusion: relative drop & 335 & $B$ & $-0.053$ $[-0.087,-0.019]$ & 0.002 \\
+Box occlusion: relative drop & 335 & $F$ & $+0.070$ $[+0.038,+0.101]$ & 0.000 \\
+Box occlusion: absolute drop $-$ random & 316 & $B$ & $+0.008$ $[-0.009,+0.024]$ & 0.365 \\
+Box occlusion: absolute drop $-$ random & 316 & $F$ & $+0.042$ $[+0.016,+0.068]$ & 0.002 \\
+Box occlusion: percentile vs.\ random boxes & 316 & $B$ & $-0.029$ $[-0.057,-0.001]$ & 0.041 \\
+Box occlusion: percentile vs.\ random boxes & 316 & $F$ & $+0.025$ $[-0.001,+0.050]$ & 0.056 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Weight grid at 80\% coverage (Protocol~A). \emph{Calibration}: evaluated within the calibration split with calibration-derived SEME thresholds; \emph{Test}: evaluated on the test set with test-reference thresholds (26 of 29 configurations reduce SEME, 9 without error cost). $\Delta$ values in pp vs.\ Confidence (negative $\Delta$Err $=$ error cost). Strict zero-error-cost selection on 200 patient-bootstrap resamples of the calibration split picks: (0, 0) 55\%, (0.1, 0) 39\%, (0.3, 0) 4\%, (0.1, 0.05) 1\%, (0, 0.05) 1\%.}
+\label{tab:s7}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrr}
+\toprule
+$\alpha$ & $\beta$ & Cal.\ $\Delta$Err & Cal.\ $\Delta$SEME & Test $\Delta$Err & Test $\Delta$SEME \\
+\midrule
+0 & 0.05 & $-0.15$ & $+3.25$ & $+0.04$ & $+0.77$ \\
+0 & 0.1 & $-0.59$ & $+7.57$ & $+0.00$ & $+1.41$ \\
+0 & 0.3 & $-1.17$ & $+12.02$ & $-0.19$ & $+3.37$ \\
+0 & 0.5 & $-1.25$ & $+12.91$ & $-0.38$ & $+4.74$ \\
+0.1 & 0 & $+0.03$ & $-0.20$ & $+0.03$ & $+0.08$ \\
+0.1 & 0.05 & $-0.16$ & $+3.63$ & $+0.02$ & $+0.92$ \\
+0.1 & 0.1 & $-0.72$ & $+8.18$ & $+0.03$ & $+1.54$ \\
+0.1 & 0.3 & $-1.17$ & $+12.10$ & $-0.22$ & $+3.55$ \\
+0.1 & 0.5 & $-1.25$ & $+13.01$ & $-0.36$ & $+4.81$ \\
+0.3 & 0 & $-0.06$ & $-0.30$ & $+0.09$ & $+0.12$ \\
+0.3 & 0.05 & $-0.29$ & $+4.29$ & $+0.10$ & $+1.00$ \\
+0.3 & 0.1 & $-0.79$ & $+8.29$ & $+0.06$ & $+1.71$ \\
+0.3 & 0.3 & $-1.14$ & $+12.06$ & $-0.22$ & $+4.00$ \\
+0.3 & 0.5 & $-1.24$ & $+13.08$ & $-0.32$ & $+4.99$ \\
+0.5 & 0 & $-0.40$ & $-0.13$ & $+0.04$ & $-0.17$ \\
+0.5 & 0.05 & $-0.54$ & $+4.33$ & $+0.05$ & $+1.06$ \\
+0.5 & 0.1 & $-0.81$ & $+7.63$ & $-0.01$ & $+2.00$ \\
+0.5 & 0.3 & $-1.11$ & $+11.90$ & $-0.22$ & $+4.27$ \\
+0.5 & 0.5 & $-1.23$ & $+13.01$ & $-0.32$ & $+5.17$ \\
+0.7 & 0 & $-0.92$ & $+0.03$ & $-0.15$ & $-0.44$ \\
+0.7 & 0.05 & $-1.04$ & $+3.76$ & $-0.19$ & $+0.94$ \\
+0.7 & 0.1 & $-0.97$ & $+6.63$ & $-0.20$ & $+2.14$ \\
+0.7 & 0.3 & $-1.12$ & $+11.24$ & $-0.30$ & $+4.52$ \\
+0.7 & 0.5 & $-1.24$ & $+12.72$ & $-0.36$ & $+5.30$ \\
+1 & 0 & $-1.70$ & $+0.52$ & $-0.64$ & $-0.74$ \\
+1 & 0.05 & $-1.65$ & $+2.86$ & $-0.56$ & $+0.66$ \\
+1 & 0.1 & $-1.50$ & $+5.07$ & $-0.59$ & $+1.94$ \\
+1 & 0.3 & $-1.36$ & $+10.03$ & $-0.65$ & $+4.76$ \\
+1 & 0.5 & $-1.31$ & $+11.95$ & $-0.63$ & $+5.72$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Error-budget weight selection. On the calibration split, $(\alpha,\beta)$ maximizes $\Delta$SEME subject to an accepted-error increase of at most the budget; the selection is then applied unchanged to the test set. Protocol~A uses test-reference SEME thresholds with patient-cluster bootstrap 95\% CIs; Protocol~B uses calibration-fixed acceptance and SEME thresholds and compares with Confidence at matched realized coverage. $\Delta$Err $=$ Err(Confidence) $-$ Err(TAESAN) in pp (negative $=$ error cost).}
+\label{tab:s8}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrclllrr}
+\toprule
+Cov. & Budget (pp) & $(\alpha,\beta)$ & A: $\Delta$Err [CI] & A: $\Delta$SEME [CI] & B: cov. & B: $\Delta$Err & B: $\Delta$SEME \\
+\midrule
+80\% & 0.0 & (0, 0) & $+0.00$ $[+0.00,+0.00]$ & $+0.00$ $[+0.00,+0.00]$ & 0.944 & $+0.00$ & $+0.00$ \\
+80\% & 0.5 & (0.3, 0.05) & $+0.10$ $[-0.01,+0.23]$ & $+1.00$ $[+0.84,+1.17]$ & 0.935 & $-0.01$ & $+0.85$ \\
+80\% & 1.0 & (0.3, 0.1) & $+0.06$ $[-0.07,+0.21]$ & $+1.71$ $[+1.50,+1.93]$ & 0.935 & $-0.07$ & $+1.99$ \\
+80\% & 2.0 & (0.3, 0.5) & $-0.32$ $[-0.58,-0.06]$ & $+4.99$ $[+4.58,+5.44]$ & 0.935 & $-0.19$ & $+3.34$ \\
+\midrule
+70\% & 0.0 & (0, 0.05) & $-0.02$ $[-0.09,+0.06]$ & $+0.42$ $[+0.34,+0.52]$ & 0.911 & $+0.01$ & $+0.85$ \\
+70\% & 0.5 & (0.1, 0.1) & $+0.04$ $[-0.07,+0.16]$ & $+0.97$ $[+0.84,+1.11]$ & 0.907 & $-0.06$ & $+1.60$ \\
+70\% & 1.0 & (0.3, 0.1) & $+0.08$ $[-0.07,+0.23]$ & $+1.29$ $[+1.12,+1.47]$ & 0.896 & $-0.10$ & $+1.88$ \\
+70\% & 2.0 & (1, 0.5) & $-1.49$ $[-1.90,-1.11]$ & $+6.75$ $[+6.24,+7.30]$ & 0.880 & $-0.34$ & $+3.76$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figS_class_forest}\caption{Class-conditioned change in acceptance (TAESAN-Balanced $-$ Confidence) at 80\% coverage with patient-cluster bootstrap 95\% CIs (Table~\ref{tab:s1}).}\end{figure}
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figS_calibration_fixed}\caption{Protocol~B: (a) realized test coverage vs.\ target; (b) SEME vs.\ realized coverage, with equal-coverage curves and calibration-fixed operating points (Table~\ref{tab:s2}).}\end{figure}
+\end{document}
