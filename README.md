@@ -1,7 +1,7 @@
 # Confidence Is Not Evidence: TAESAN for Evidence-Aware Selective Prediction in Chest X-Rays
 
 **Jiwon Park, Hayoung Oh** · Department of Applied Artificial Intelligence, Sungkyunkwan University  
-**ACCV 2026** (Paper ID 740) · [Supplement](supplement/TAESAN_Supplement.pdf) · Paper: *link to proceedings coming soon*
+**ACCV 2026** (Paper ID 740) · [Supplement](supplement/TAESAN_Supplement.pdf) · [Poster](poster/TAESAN_ACCV2026_poster.pdf) · Paper: *link to proceedings coming soon*
 
 > Selective prediction should ask not only *“Is the model confident?”* but also *“Is it looking at the right thing?”*
 
